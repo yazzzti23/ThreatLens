@@ -161,7 +161,8 @@ def format_pr_comment(scan_data: Dict[str, Any], fail_on: str = "HIGH") -> str:
             file_path = f.get("file", "unknown")
             line_no = f.get("line")
             loc_text = f"{file_path}:{line_no}" if line_no else f"{file_path}"
-            loc = f"`{_md_cell(loc_text).replace('`', "'")}`"
+            safe_loc = _md_cell(loc_text).replace("`", "'")
+            loc = f"`{safe_loc}`"
 
             msg = _md_cell(f.get("message", ""))
             if len(msg) > 120:
